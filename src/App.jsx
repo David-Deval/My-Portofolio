@@ -6,11 +6,12 @@ import {
   Phone, MessageCircle, Copy, Check
 } from "lucide-react";
 
+// Data kontak — cukup ubah di sini, semua tombol/link ikut berubah.
 const CONTACT = {
-  emailPrimary: "david044@binus.ac.id", 
+  emailPrimary: "david044@binus.ac.id", // dipakai tombol "Get in Touch" & ikon surat di hero
   emailSecondary: "devallen789@gmail.com",
   phoneDisplay: "0822-6035-4640",
-  phoneIntl: "6282260354640", 
+  phoneIntl: "6282260354640", // format internasional tanpa + dan tanpa 0 di depan
   github: "https://github.com/David-Deval",
   linkedin: "https://www.linkedin.com/in/david-b1b482326/",
 };
@@ -171,7 +172,7 @@ function ContactModal({ onClose }) {
       await navigator.clipboard.writeText(text);
       setCopied(text);
       setTimeout(() => setCopied(""), 1500);
-    } catch { }
+    } catch { /* ignore */ }
   };
 
   const items = [
@@ -223,6 +224,30 @@ function ContactModal({ onClose }) {
   );
 }
 
+// Taruh foto di public/images/profile.jpg (atau ganti nama file di sini).
+const PROFILE_PHOTO = "./images/profile.jpg";
+
+function ProfilePhoto() {
+  const [failed, setFailed] = useState(false);
+
+  if (!failed) {
+    return (
+      <img src={PROFILE_PHOTO} alt="David" onError={() => setFailed(true)}
+        className="aspect-[4/5] w-full rounded-2xl border border-blue-300/10 object-cover" />
+    );
+  }
+
+  return (
+    <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl border border-blue-300/10 bg-gradient-to-br from-[#1D3260] via-[#172746] to-[#10192B]">
+      <div className="flex h-28 w-28 items-center justify-center rounded-full border border-blue-300/30 bg-blue-400/10 text-blue-300">
+        <GraduationCap size={52} />
+      </div>
+      <p className="mt-6 text-lg font-bold text-white">Your Photo Here</p>
+      <p className="mt-2 text-sm text-blue-200/60">Computer Science Student</p>
+    </div>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
@@ -243,7 +268,7 @@ export default function App() {
       return;
     }
     if (hash.length > 1 && !hash.startsWith("#/")) {
-      try { document.querySelector(hash)?.scrollIntoView(); } catch { }
+      try { document.querySelector(hash)?.scrollIntoView(); } catch { /* ignore */ }
     }
   }, [activeProject, hash]);
 
@@ -349,13 +374,7 @@ export default function App() {
             <div className="relative mx-auto w-full max-w-sm">
               <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-500/30 to-indigo-600/10 blur-2xl" />
               <div className="relative rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-xl">
-                <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl border border-blue-300/10 bg-gradient-to-br from-[#1D3260] via-[#172746] to-[#10192B]">
-                  <div className="flex h-28 w-28 items-center justify-center rounded-full border border-blue-300/30 bg-blue-400/10 text-blue-300">
-                    <GraduationCap size={52} />
-                  </div>
-                  <p className="mt-6 text-lg font-bold text-white">Your Photo Here</p>
-                  <p className="mt-2 text-sm text-blue-200/60">Computer Science Student</p>
-                </div>
+                <ProfilePhoto />
                 <div className="flex items-center justify-between px-3 py-4">
                   <div>
                     <p className="text-xs text-slate-500">EDUCATION</p>
