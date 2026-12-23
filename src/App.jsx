@@ -187,7 +187,7 @@ function ProjectDetail({ project }) {
 
 const skills = [
   "Flutter", "Dart", "JavaScript", "React",
-  "HTML", "CSS", "Git", "MYSQL", "PostgreSQL"
+  "HTML", "CSS", "Git", "MYSQL", "PostgreSQL", "Nest.js",
 ];
 
 function ContactModal({ onClose }) {
