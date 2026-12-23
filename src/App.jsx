@@ -72,6 +72,25 @@ const projects = [
     tech: ["React", "TypeScript", "Laravel"],
     images: [],
   },
+  {
+    id: "jomorocoffee-backend",
+    number: "04",
+    title: "Jomoro Coffee Backend",
+    type: "Backend / Microservices",
+    role: "Backend Developer & System Architect",
+    icon: Database,
+    github: "https://github.com/David-Deval/Jomoro_Coffee_Backend",
+    description:
+      "A microservices-based backend architecture separating authentication, product catalog, and transaction domains with dedicated SQL databases.",
+    summary:
+      "Jomoro Coffee Backend is a modular microservices system built for a coffee shop platform. It splits core business domains into three independent services—auth-service, product-service, and transaction-service—each with its own database schema to ensure separation of concerns and maintainability.",
+    impact:
+      "Designed and implemented three independent services using NestJS and Prisma ORM connected to MySQL databases (jomoro_kopi, jomoro_product_db, and jomoro_transaction_db). Configured JWT-based authentication guards, documented endpoints with Swagger UI, and compiled full technical project documentation alongside SQL database dumps.",
+    learned:
+      "Gained practical experience in designing database-per-service architectures, managing independent NestJS codebases in a monorepo, implementing API authentication across services, and documenting backend systems clearly for other developers.",
+    tech: ["NestJS", "TypeScript", "Prisma ORM", "MySQL", "JWT", "Swagger UI", "Microservices"],
+    images: [],
+  },
 ];
 
 function ProjectDetail({ project }) {
@@ -148,6 +167,19 @@ function ProjectDetail({ project }) {
             ))}
           </div>
         </div>
+
+        {project.github && (
+          <div className="mt-12">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
+            >
+              <Github size={18} /> View Source Code on GitHub <ExternalLink size={15} />
+            </a>
+          </div>
+        )}
       </div>
     </main>
   );
@@ -155,7 +187,7 @@ function ProjectDetail({ project }) {
 
 const skills = [
   "Flutter", "Dart", "JavaScript", "React",
-  "HTML", "CSS", "Git", "Database",
+  "HTML", "CSS", "Git", "MYSQL", "PostgreSQL"
 ];
 
 function ContactModal({ onClose }) {
